@@ -37,6 +37,9 @@ namespace MagazzinoCode
             // VARIABILE TABELLA SCADENZE
             public static DataTable dtScadenze = new DataTable();
 
+            // Variabile statica per memorizzare istanza pagine
+            public static Pages.RiOrdinoTab RiOpen = null; // DEVO POTER RICHIAMARE PER NON ESSERE APERTO PIù VOLTE TRA PaginaDataBase & SuperUserView
+
             #endregion
         }
 
@@ -366,8 +369,33 @@ namespace MagazzinoCode
                 mail.From = new MailAddress("scuola.marco.2020@gmail.com"); // assegno mail mittente
 
                 // DESTINATARI
+                /*
                 mail.To.Add("scuola.marco.2020@gmail.com"); // assegno a chi deve essere inviata da codice
-                                                            //mail.To.Add("");
+                                                            //mail.To.Add("");*/
+
+                using (var connect = auth.dbCall())
+                {
+                    string query = "SELECT email FROM [listuser] WHERE ruolo = '1'";
+
+                    if (connect.State == ConnectionState.Closed)
+                        connect.Open();
+
+                    using (SqlCommand cmd = new SqlCommand(query, connect))
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            mail.To.Add(reader["email"].ToString());
+                        }
+                    }
+                }
+
+                if (mail.To.Count == 0)
+                {
+                    MessageBox.Show("Non ci sono destinatari per l'email.\nNessuna email inviata.", "", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    return false; // Nessuna email inviata
+                }
+
                 mail.Subject = "ATTENZIONE: Oggetti da Ordinare"; // TITOLO MAIL
 
                 // Body della mail da fornire testo
@@ -407,7 +435,28 @@ namespace MagazzinoCode
                 MailMessage mail = new MailMessage();
                 mail.From = new MailAddress("scuola.marco.2020@gmail.com"); // assegno mail mittente
 
-                mail.To.Add("scuola.marco.2020@gmail.com"); // assegno a chi deve essere inviata da codice
+                // assegno a chi deve essere inviata da codice
+                using (var connect = auth.dbCall())
+                {
+                    string query = "SELECT email FROM [listuser] WHERE ruolo = '1'";
+                    // PER TUTTE LE PERSONE CHE HANNO COME RUOLO = '1' AGGIUNGI COME DESTINATARIO
+                    if (connect.State == ConnectionState.Closed)
+                        connect.Open();
+
+                    using (SqlCommand cmd = new SqlCommand(query, connect))
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            mail.To.Add(reader["email"].ToString());
+                        }
+                    }
+                }
+                if (mail.To.Count == 0)
+                {
+                    MessageBox.Show("Non ci sono destinatari per l'email.\nNessuna email inviata.", "", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    return false; // Nessuna email inviata
+                }
                 mail.Subject = "ATTENZIONE: Oggetti in Scadenza"; // TITOLO MAIL
 
                 // Body della mail da fornire testo

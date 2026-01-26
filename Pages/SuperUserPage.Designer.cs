@@ -65,6 +65,8 @@
             this.tBcodiceFor = new System.Windows.Forms.TextBox();
             this.lblCdFornitore = new System.Windows.Forms.Label();
             this.lblFornitore = new System.Windows.Forms.Label();
+            this.btnChangeMail = new System.Windows.Forms.Button();
+            this.btnChangeRole = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dGvDataBase)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dGvProdotti)).BeginInit();
             this.SuspendLayout();
@@ -87,7 +89,7 @@
             // btnAddNew
             // 
             this.btnAddNew.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnAddNew.Location = new System.Drawing.Point(813, 690);
+            this.btnAddNew.Location = new System.Drawing.Point(1020, 510);
             this.btnAddNew.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             this.btnAddNew.Name = "btnAddNew";
             this.btnAddNew.Size = new System.Drawing.Size(167, 52);
@@ -118,14 +120,14 @@
             this.lblObject.Size = new System.Drawing.Size(80, 20);
             this.lblObject.TabIndex = 9;
             this.lblObject.Text = "username";
-            this.lblObject.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblObject.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // tbUser
             // 
             this.tbUser.Location = new System.Drawing.Point(790, 510);
             this.tbUser.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             this.tbUser.Name = "tbUser";
-            this.tbUser.Size = new System.Drawing.Size(212, 22);
+            this.tbUser.Size = new System.Drawing.Size(190, 22);
             this.tbUser.TabIndex = 7;
             this.tbUser.TabStop = false;
             // 
@@ -138,14 +140,14 @@
             this.lblPosition.Size = new System.Drawing.Size(80, 20);
             this.lblPosition.TabIndex = 38;
             this.lblPosition.Text = "password";
-            this.lblPosition.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblPosition.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // tbPassword
             // 
             this.tbPassword.Location = new System.Drawing.Point(790, 575);
             this.tbPassword.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             this.tbPassword.Name = "tbPassword";
-            this.tbPassword.Size = new System.Drawing.Size(212, 22);
+            this.tbPassword.Size = new System.Drawing.Size(190, 22);
             this.tbPassword.TabIndex = 44;
             this.tbPassword.TabStop = false;
             // 
@@ -157,15 +159,15 @@
             this.lblCode.Name = "lblCode";
             this.lblCode.Size = new System.Drawing.Size(80, 20);
             this.lblCode.TabIndex = 10;
-            this.lblCode.Text = "nominativo";
-            this.lblCode.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblCode.Text = "email";
+            this.lblCode.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // tbNominativo
             // 
             this.tbNominativo.Location = new System.Drawing.Point(790, 640);
             this.tbNominativo.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             this.tbNominativo.Name = "tbNominativo";
-            this.tbNominativo.Size = new System.Drawing.Size(212, 22);
+            this.tbNominativo.Size = new System.Drawing.Size(190, 22);
             this.tbNominativo.TabIndex = 45;
             this.tbNominativo.TabStop = false;
             // 
@@ -181,7 +183,7 @@
             // 
             // btnDelete
             // 
-            this.btnDelete.Location = new System.Drawing.Point(813, 750);
+            this.btnDelete.Location = new System.Drawing.Point(1212, 510);
             this.btnDelete.Margin = new System.Windows.Forms.Padding(4);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Size = new System.Drawing.Size(167, 52);
@@ -194,10 +196,10 @@
             // 
             this.button2.BackColor = System.Drawing.Color.LightGray;
             this.button2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button2.Location = new System.Drawing.Point(1115, 500);
+            this.button2.Location = new System.Drawing.Point(1020, 385);
             this.button2.Margin = new System.Windows.Forms.Padding(4);
             this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(200, 120);
+            this.button2.Size = new System.Drawing.Size(359, 71);
             this.button2.TabIndex = 48;
             this.button2.Text = "Torna a Magazzino Vetreria";
             this.button2.UseVisualStyleBackColor = false;
@@ -470,12 +472,40 @@
             this.lblFornitore.TabIndex = 66;
             this.lblFornitore.Text = "Fornitore";
             // 
+            // btnChangeMail
+            // 
+            this.btnChangeMail.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnChangeMail.Location = new System.Drawing.Point(1020, 575);
+            this.btnChangeMail.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.btnChangeMail.Name = "btnChangeMail";
+            this.btnChangeMail.Size = new System.Drawing.Size(167, 52);
+            this.btnChangeMail.TabIndex = 67;
+            this.btnChangeMail.TabStop = false;
+            this.btnChangeMail.Text = "Cambia e-Mail";
+            this.btnChangeMail.UseVisualStyleBackColor = true;
+            this.btnChangeMail.Click += new System.EventHandler(this.btnChangeMail_Click);
+            // 
+            // btnChangeRole
+            // 
+            this.btnChangeRole.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnChangeRole.Location = new System.Drawing.Point(1212, 575);
+            this.btnChangeRole.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.btnChangeRole.Name = "btnChangeRole";
+            this.btnChangeRole.Size = new System.Drawing.Size(167, 52);
+            this.btnChangeRole.TabIndex = 68;
+            this.btnChangeRole.TabStop = false;
+            this.btnChangeRole.Text = "Cambia Ruolo";
+            this.btnChangeRole.UseVisualStyleBackColor = true;
+            this.btnChangeRole.Click += new System.EventHandler(this.btnChangeRole_Click);
+            // 
             // SuperUserPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
             this.ClientSize = new System.Drawing.Size(1422, 853);
+            this.Controls.Add(this.btnChangeRole);
+            this.Controls.Add(this.btnChangeMail);
             this.Controls.Add(this.lblFornitore);
             this.Controls.Add(this.lblCdFornitore);
             this.Controls.Add(this.tBcodiceFor);
@@ -562,5 +592,7 @@
         private System.Windows.Forms.TextBox tBcodiceFor;
         private System.Windows.Forms.Label lblCdFornitore;
         private System.Windows.Forms.Label lblFornitore;
+        private System.Windows.Forms.Button btnChangeMail;
+        private System.Windows.Forms.Button btnChangeRole;
     }
 }

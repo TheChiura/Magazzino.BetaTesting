@@ -21,8 +21,11 @@ namespace MagazzinoCode.Pages
         private decimal RisultatoPrel = new decimal(); // Risultato Prelievo
         private decimal RisultatoORD = new decimal(); // Risultato Ordine
         private decimal RisultatoDepORD = new decimal(); // Risultato Deposito Ordine
-        
+
         //SqlCommand SQLcommand { get; set; }
+
+        // Variabile statica per memorizzare istanza pagine
+        private static Pages.SuperUserPage SuserPageOpen = null;
         #endregion
         public DataBasePage()
         {
@@ -43,7 +46,7 @@ namespace MagazzinoCode.Pages
             #region :btn>SuperUser
 
             // Se il mio utente ha ruolo "1"
-            if (auth.Variabili.Role == "1")
+            if (auth.Variabili.Role == "1" || auth.Variabili.Role == "2")
                 // Allora potrà vedere il bottone
                 btnSuperUser.Visible = true;
             else
@@ -227,9 +230,18 @@ namespace MagazzinoCode.Pages
 
         private void btnSuperUser_Click(object sender, EventArgs e)
         {
-            Pages.SuperUserPage Open = new Pages.SuperUserPage();
-
-            Open.Show();
+            // VERIFICO SE PAGINA GIà PRESENTE
+            if (SuserPageOpen == null || SuserPageOpen.IsDisposed)
+            {
+                // NON è PRESENTE? ➡️ ALLORA CREALA
+                SuserPageOpen = new Pages.SuperUserPage();
+                SuserPageOpen.Show();
+            }
+            else
+            {
+                // SE PRESENTE PORTALA IN PRIMO PIANO
+                SuserPageOpen.BringToFront(); // metodo che sposta la finestra già aperta in primo piano.
+            }
         }
 
         private void btnLogout_Click(object sender, EventArgs e)
@@ -351,7 +363,7 @@ namespace MagazzinoCode.Pages
 
 
                     // INIZIO AZIONE DI PRELIEVO
-                    if (MessageBox.Show($"Vuoi Prelevare n. di • {(string)riga.Cells["Prodotto"].Value} • dall archivio?\nConfermi?",
+                    if (MessageBox.Show($"Vuoi Prelevare n. di • {(string)riga.Cells["Prodotto"].Value} •\ndall' archivio?\nConfermi?",
                         "Conferma prelievo richiesta", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                     {
                         // creo variabile che mi risponde solo true o false
@@ -526,7 +538,7 @@ namespace MagazzinoCode.Pages
                                                 }
                                                 else // NO NESSUNA SCADENZA
                                                 {
-                                                    MessageBox.Show("Nessuna data di scadenza inserista", "Scadenza", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                                                    MessageBox.Show("Nessuna data di scadenza inserista", "Scadenza", MessageBoxButtons.OK, MessageBoxIcon.Information);
                                                 }
 
                                                 // FUNZIONE PER LA CRONOLOGIA MOVEMENTI:
@@ -824,10 +836,15 @@ namespace MagazzinoCode.Pages
 
         private void btnRiordino_Click(object sender, EventArgs e)
         {
-            // Per Aprire schermata 'RiOrdino.cs'
-            Pages.RiOrdinoTab Open = new Pages.RiOrdinoTab();
+            if (auth.Variabili.RiOpen == null || auth.Variabili.RiOpen.IsDisposed)
+            {
+                // Per Aprire schermata 'RiOrdino.cs'
+                auth.Variabili.RiOpen = new Pages.RiOrdinoTab();
 
-            Open.Show(); // Aprirlo
+                auth.Variabili.RiOpen.Show(); // Aprirlo
+            }
+            else
+                auth.Variabili.RiOpen.BringToFront();
         }
 
         private void DataBasePage_Load(object sender, EventArgs e)
@@ -838,9 +855,18 @@ namespace MagazzinoCode.Pages
 
              * VERSIONE 1.1.0
              Cambio da Server MySQL a SQL Microsoft
+             Piccolo cambiamento: button2 da Torna Verso Magazzino Vetreria → a Visualizzazione Tab Ri-Ordino & Beta Testing
 
              * VERSIONE 1.2.0
-             Piccolo cambiamento: button2 da Torna Verso Magazzino Vetreria → a Visualizzazione Tab Ri-Ordino & Beta Testing
+             Cambio da Nominativo ➡️ a e-mail
+             Modifica ruoli (2, 1, 0)
+                0. Ruolo regular user: può accedere solo alla pagina principale ed effettuare Prelievi/Depositi
+                1. Accede alla Pagina Super User può fare tutto ed essere cancellato
+                2. non può essere cancellato dal database
+             Nuovi btn di Cambio Ruole e Cambio Mail
+             Invio Mail a tutte le persone che hanno ruolo 1
+             
+             * VERSIONE 
             */
         }
     }

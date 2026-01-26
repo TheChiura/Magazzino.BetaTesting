@@ -36,10 +36,10 @@
             // lblTxT
             // 
             this.lblTxT.AutoSize = true;
-            this.lblTxT.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F);
+            this.lblTxT.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTxT.Location = new System.Drawing.Point(30, 69);
             this.lblTxT.Name = "lblTxT";
-            this.lblTxT.Size = new System.Drawing.Size(52, 39);
+            this.lblTxT.Size = new System.Drawing.Size(58, 45);
             this.lblTxT.TabIndex = 0;
             this.lblTxT.Text = "txt";
             // 

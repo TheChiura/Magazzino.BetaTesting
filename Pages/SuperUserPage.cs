@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DocumentFormat.OpenXml.Office2016.Drawing.ChartDrawing;
+using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
@@ -12,6 +13,9 @@ namespace MagazzinoCode.Pages
         #region :Variabili
         private DataTable dtMagazzino = new DataTable();
         FormQ formQuestion; // Variabile 'formQuestion' per RICHIAMARE Ed APRIRE IL FORMQ
+
+        // VERIFICA ISTANZA PAGINE PRESENTE
+        private static Pages.excelTab ExcelTopen = null;
         #endregion
         public SuperUserPage()
         {
@@ -22,7 +26,7 @@ namespace MagazzinoCode.Pages
 
             // PlaceHolder dei txtBox
             auth.PlaceHolder(tbUser, "ins username");
-            auth.PlaceHolder(tbNominativo, "ins nominativo");
+            auth.PlaceHolder(tbNominativo, "ins email");
             auth.PswPlaceHolder(tbPassword, "ins password");
 
             // FullScreen Completo
@@ -48,15 +52,17 @@ namespace MagazzinoCode.Pages
             if (auth.Variabili.DtOrdini.Rows.Count > 0)
             {   // SE APPUNTO HO QUALCOSA ALLORA:
                 button2.BackColor = Color.White;
+                button2.Font = new Font("Microsoft Sans Serif", 10);
                 button2.Text = "Sono presenti oggetti da ordinare"; // Scrivimelo
                 button2.ForeColor = Color.Red; // in rosso
-                                                   // e permettimi di utilizzare il button
+                // e permettimi di utilizzare il button
                 button2.Enabled = true;
             }
             else
             {
                 // Niente? allora non rendo utilizzabile il btn
                 button2.BackColor = Color.White;
+                button2.Font = new Font("Microsoft Sans Serif", 10);
                 button2.Text = "Non sono presenti oggetti da ordinare";
                 button2.ForeColor = Color.Black;
                 button2.Enabled = false;
@@ -103,6 +109,11 @@ namespace MagazzinoCode.Pages
                             sda.Fill(dt); // Riempo con tutti i miei dati
                             dGvDataBase.DataSource = dt; // Passo tutto al DataGrid
 
+                            // CAMBI DEI TESTI
+                            dGvDataBase.Columns["id_user"].HeaderText = $"N.";
+                            dGvDataBase.Columns["usr"].HeaderText = $"Utente";
+                            dGvDataBase.Columns["pwd"].HeaderText = $"password";
+
                             // PROPRIETA' DataGrid
                             dGvDataBase.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
                             dGvDataBase.RowHeadersVisible = false;
@@ -125,155 +136,141 @@ namespace MagazzinoCode.Pages
             }
             else
             {
-                if (auth.Variabili.Role == "1")
-                {
-                    // Focus delle mie TextBox e creo variabili string per imagazzinare i miei dati
-                    tbUser.Focus();
-                    string usrN = tbUser.Text;
-                    tbPassword.Focus();
-                    string pss = tbPassword.Text;
-                    tbNominativo.Focus();
-                    string nom = tbNominativo.Text;
+                // SE SEI ARRIVATO A QUESTA SCHERMATA
+                // PUOI AGGIUNGERE UN UTENTE A QUESTA LISTA
 
-                    using (var conn = auth.dbCall())
+                // Focus delle mie TextBox e creo variabili string per imagazzinare i miei dati
+                tbUser.Focus();
+                string usrN = tbUser.Text;
+                tbPassword.Focus();
+                string pss = tbPassword.Text;
+                tbNominativo.Focus();
+                string nom = tbNominativo.Text;
+
+                using (var conn = auth.dbCall())
+                {
+                    // Verifico la connessione al database
+                    Console.WriteLine("Stato connessione: " + conn.State);
+
+                    // Inserisci dentro la tabella utenti:
+                    string query = "INSERT INTO [dbo].[listuser] (usr, pwd, email) VALUES (@u, @p, @n);";
+                    using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
-                        // Verifico la connessione al database
-                        Console.WriteLine("Stato connessione: " + conn.State);
+                        // SOSTITUISCO I DATI
+                        cmd.Parameters.AddWithValue("@u", usrN);
+                        cmd.Parameters.AddWithValue("@p", pss);
+                        cmd.Parameters.AddWithValue("@n", nom);
 
-                        // Inserisci dentro la tabella utenti:
-                        string query = "INSERT INTO [dbo].[listuser] (usr, pwd, nominativo) VALUES (@u, @p, @n);";
-                        using (SqlCommand cmd = new SqlCommand(query, conn))
+                        // PROVA CORRETTA ESECUZIONE
+                        try
                         {
-                            // SOSTITUISCO I DATI
-                            cmd.Parameters.AddWithValue("@u", usrN);
-                            cmd.Parameters.AddWithValue("@p", pss);
-                            cmd.Parameters.AddWithValue("@n", nom);
+                            cmd.ExecuteNonQuery(); // Esegui il comando INSERT
+                            MessageBox.Show("Inserimento riuscito", "", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 
-                            // PROVA CORRETTA ESECUZIONE
-                            try
-                            {
-                                cmd.ExecuteNonQuery(); // Esegui il comando INSERT
-                                MessageBox.Show("Inserimento riuscito", "", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+                            // Ripulisco le mie textBox
+                            tbUser.Clear();
+                            tbPassword.Clear();
+                            tbNominativo.Clear();
 
-                                // Ripulisco le mie textBox
-                                tbUser.Clear();
-                                tbPassword.Clear();
-                                tbNominativo.Clear();
-
-                                // Rimetto i PlaceHolder
-                                auth.PlaceHolder(tbUser, "ins username");
-                                auth.PlaceHolder(tbNominativo, "ins nominativo");
-                                auth.PswPlaceHolder(tbPassword, "ins password");
-                            }
-                            catch (Exception ex)
-                            {
-                                MessageBox.Show($"Errore durante l'inserimento,\ncontrolla se:\n • Hai inserito Duplicati", "Non inserito", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-
-                                // Ripulisco le mie textBox
-                                tbUser.Clear();
-                                tbPassword.Clear();
-                                tbNominativo.Clear();
-                            }
+                            // Rimetto i PlaceHolder
+                            auth.PlaceHolder(tbUser, "ins username");
+                            auth.PlaceHolder(tbNominativo, "ins email");
+                            auth.PswPlaceHolder(tbPassword, "ins password");
                         }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show($"Errore durante l'inserimento,\ncontrolla se:\n • Hai inserito Duplicati", "Non inserito", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 
-                        // AGGIORNO sempre il tableGrid
-                        dTuser();
+                            // Ripulisco le mie textBox
+                            tbUser.Clear();
+                            tbPassword.Clear();
+                            tbNominativo.Clear();
+                        }
                     }
-                }
-                // SE IL RUOLO NON CORRISPONDE A "1"
-                else
-                {
-                    // Ripulisco le textBox
-                    tbUser.Clear();
-                    tbPassword.Clear();
-                    tbNominativo.Clear();
 
-                    // Richiamo i placeHolder se no non compaiono
-                    auth.PlaceHolder(tbUser, "ins username");
-                    auth.PlaceHolder(tbNominativo, "ins nominativo");
-                    auth.PswPlaceHolder(tbPassword, "ins password");
-
-                    // Mostro MessageBox
-                    MessageBox.Show("❗NECESSITA DI PERMESSI❗\n\nNon puoi eseguire questa operazione con gli attuali permessi", "", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-
+                    // AGGIORNO sempre il tableGrid
+                    dTuser();
                 }
             }
         }
 
         #region :DeleteUser
-        public static string idUserN { get; set; }
+        public static int ruololetto { get; set; } // RUOLO NO STRING MA INT32
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            if (auth.Variabili.Role == "1")
+            using (var conn = auth.dbCall())
             {
-                using (var conn = auth.dbCall())
+                // Verifico la connessione al database
+                Console.WriteLine("Stato connessione: " + conn.State);
+                if (conn.State == ConnectionState.Closed)
+                    conn.Open();
+                DataGridViewRow riga = dGvDataBase.CurrentRow; // LEGGO LA CELLA SELEZIONATA
+
+                ruololetto = (int)riga.Cells["ruolo"].Value;
+                if (ruololetto == 2)
                 {
-                    // Verifico la connessione al database
-                    Console.WriteLine("Stato connessione: " + conn.State);
-                    if (conn.State == ConnectionState.Closed)
-                        conn.Open();
-
-                    DataGridViewRow riga = dGvDataBase.CurrentRow;
-
-                    // Messaggio di Conferma
-                    if (MessageBox.Show($"Stai per eliminare l'username\n • {(string)riga.Cells["usr"].Value} • in modo permanente.\nConfermi?",
-                        "Conferma eliminazione richiesta", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
-                    // RICHIEDO LA CONFERMA, SE LA RISPOSTA DEL DIALOGO E' 'Sì' ALLORA:
-                    {
-                        // INZIO IL MIO DELETE
-
-                        // Faccio la chiamata al mio SQL passandogli l'id che leggo dalla riga selezionata nella DataGrid
-                        string query = $"delete from [dbo].[listuser] where id_user = '{(int)riga.Cells["id_user"].Value}';";
-                        using (SqlCommand cmd = new SqlCommand(query, conn))
-                        {
-                            try
-                            {
-                                cmd.ExecuteNonQuery(); // Esegui il comando INSERT
-
-                                MessageBox.Show("Utente Cancellato con Successo", "", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
-
-                                // Ripulisco le mie textBox
-                                tbUser.Clear();
-                                tbPassword.Clear();
-                                tbNominativo.Clear();
-
-                                // Rimetto i PlaceHolder
-                                auth.PlaceHolder(tbUser, "ins username");
-                                auth.PlaceHolder(tbNominativo, "ins nominativo");
-                                auth.PswPlaceHolder(tbPassword, "ins password");
-                            }
-
-                            catch (Exception ex)
-                            {
-                                MessageBox.Show($"Errore durante la cancellazione: {ex.Message}", "", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-                                // Ripulisco le mie textBox
-                                tbUser.Clear();
-                                tbPassword.Clear();
-                                tbNominativo.Clear();
-                            }
-                        }
-
-                    }
-                    // AGGIORNO sempre il tableGrid
-                    dTuser();
+                    // NON PUOI CANCELLARE GLI UTENTI CON QUESTO RUOLO
+                    MessageBox.Show("Non puoi cancellare questo Utente", "Richiesta non eseguita", 
+                        MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
                 }
-            }
-            else // SENZA RUOLO "1":
-            {
-                // Ripulisco le textBox
-                tbUser.Clear();
-                tbPassword.Clear();
-                tbNominativo.Clear();
+                else
+                {
+                    string CurrentLog = auth.Variabili.USR; // UTENTE LOGGATO AL MOMENTO
+                    if ((string)riga.Cells["usr"].Value == CurrentLog)
 
-                // Richiamo i placeHolder se no non compaiono
-                auth.PlaceHolder(tbUser, "ins username");
-                auth.PlaceHolder(tbNominativo, "ins nominativo");
-                auth.PswPlaceHolder(tbPassword, "ins password");
+                    {
+                        // NON PUOI AUTO-CANCELLARTI
+                        MessageBox.Show("Non puoi cancellarti da solo!\nQuesto comporterebbe log out", "Richiesta non eseguita", 
+                            MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
+                    }
+                    else
+                    {
+                        // PUOI CANCELLARE L'UTENTE SELEZIONATO
 
-                // Mostro MessageBox
-                MessageBox.Show("❗NECESSITA DI PERMESSI❗\n\nNon puoi eseguire questa operazione con gli attuali permessi", "", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                        // Messaggio di Conferma
+                        if (MessageBox.Show($"Stai per eliminare l'utente\n • {(string)riga.Cells["usr"].Value} • in modo permanente.\nConfermi?",
+                            "Conferma eliminazione richiesta", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+                        // RICHIEDO LA CONFERMA, SE LA RISPOSTA DEL DIALOGO E' 'Sì' ALLORA:
+                        {
+                            // INZIO IL MIO DELETE
 
+                            // Faccio la chiamata al mio SQL passandogli l'id che leggo dalla riga selezionata nella DataGrid
+                            string query = $"delete from [dbo].[listuser] where id_user = '{(int)riga.Cells["id_user"].Value}';";
+                            using (SqlCommand cmd = new SqlCommand(query, conn))
+                            {
+                                try
+                                {
+                                    cmd.ExecuteNonQuery(); // Esegui il comando INSERT
+
+                                    MessageBox.Show("Utente Cancellato con successo", "", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+
+                                    // Ripulisco le mie textBox
+                                    tbUser.Clear();
+                                    tbPassword.Clear();
+                                    tbNominativo.Clear();
+
+                                    // Rimetto i PlaceHolder
+                                    auth.PlaceHolder(tbUser, "ins username");
+                                    auth.PlaceHolder(tbNominativo, "ins email");
+                                    auth.PswPlaceHolder(tbPassword, "ins password");
+                                }
+
+                                catch (Exception ex)
+                                {
+                                    MessageBox.Show($"Errore durante la cancellazione: {ex.Message}", "", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                                    // Ripulisco le mie textBox
+                                    tbUser.Clear();
+                                    tbPassword.Clear();
+                                    tbNominativo.Clear();
+                                }
+                            }
+
+                        }
+                        // AGGIORNO sempre il tableGrid
+                        dTuser();
+                    }
+                }
             }
         }
         #endregion
@@ -285,10 +282,15 @@ namespace MagazzinoCode.Pages
             // Bottone Per Reindirizzamento verso magazzino Vetreria
             Console.WriteLine("Tornando verso Magazzino Vetreria");*/
 
-            // Per Aprire schermata 'RiOrdino.cs'
-            Pages.RiOrdinoTab Open = new Pages.RiOrdinoTab();
+            if (auth.Variabili.RiOpen == null || auth.Variabili.RiOpen.IsDisposed)
+            {
+                // Per Aprire schermata 'RiOrdino.cs'
+                auth.Variabili.RiOpen = new Pages.RiOrdinoTab();
 
-            Open.Show(); // Aprirlo
+                auth.Variabili.RiOpen.Show(); // Aprirlo
+            }
+            else
+                auth.Variabili.RiOpen.BringToFront();
         }
 
         private void BacKtoMagG_Click(object sender, EventArgs e)
@@ -299,7 +301,8 @@ namespace MagazzinoCode.Pages
             Pages.DataBasePage Open = new Pages.DataBasePage();
 
             //Open.Show();
-            this.Hide(); // Chiudo questa schermata
+            this.Close(); // Chiudo questa schermata
+                          // NO .Hide() PERCHé NON CHIUDE MA NASCONDE ➡️ Errore con: private static Pages.SuperUserPage SuserPageOpen = null;
         }
 
         #region :Searching
@@ -556,7 +559,7 @@ namespace MagazzinoCode.Pages
             }
             else
             {
-                if (auth.Variabili.Role == "1")
+                if (auth.Variabili.Role == "1" || auth.Variabili.Role == "2")
                 {
                     tbOggetto.Focus();
                     string oggetto = tbOggetto.Text;
@@ -598,7 +601,7 @@ namespace MagazzinoCode.Pages
                             {
                                 if (formQuestion.tBinput.Text == "")
                                 {
-                                    MessageBox.Show("Inserisci un valore", "Successo", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                                    MessageBox.Show("Inserisci un valore", "", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                                     avanza = false;
                                 }
                                 else
@@ -707,7 +710,7 @@ namespace MagazzinoCode.Pages
         // DELETE DEGLI OGGETTI
         private void btnDeleteObject_Click(object sender, EventArgs e)
         {
-            if (auth.Variabili.Role == "1")
+            if (auth.Variabili.Role == "1" || auth.Variabili.Role == "2")
             {
                 using (var conn = auth.dbCall())
                 {
@@ -1084,10 +1087,198 @@ namespace MagazzinoCode.Pages
         // TAB PER EXCEL
         private void btnExcel_Click(object sender, EventArgs e)
         {
-            // Per Aprire schermata 'RiOrdino.cs'
-            Pages.excelTab Open = new Pages.excelTab();
+            if (ExcelTopen == null || ExcelTopen.IsDisposed)
+            {
+                // Per Aprire schermata 'RiOrdino.cs'
+                ExcelTopen = new Pages.excelTab();
 
-            Open.Show(); // Aprirlo
+                ExcelTopen.Show(); // Aprirlo
+            }
+            else
+                ExcelTopen.BringToFront();
         }
+
+        #region :AddOn
+        
+        // AGGIUNTE DELLA VERSIONE 1.2.0
+        private void btnChangeMail_Click(object sender, EventArgs e)
+        {
+            using (var connett = auth.dbCall())
+            {
+                DataGridViewRow riga = dGvDataBase.CurrentRow; // LEGGO LA CELLA SELEZIONATA
+                int attruolo = (int)riga.Cells["ruolo"].Value;
+
+                if (attruolo >= 2)
+                {
+                    MessageBox.Show($"Non puoi cambiare questo campo,\nper l' utente: {(string)riga.Cells["usr"].Value}", "Impossibile", MessageBoxButtons.OK);
+                    // QUESTI RUOLI NON HANNO MAIL
+        }
+                else
+                {
+                    // INIZIO CAMBIAMENTO RUOLO
+                    if (MessageBox.Show($"Vuoi modificare la mail corrispondente a:\n • {(string)riga.Cells["usr"].Value}", "", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                    {
+                        // creo variabile che mi risponde solo true o false
+                        bool avanza = false;
+                        while (avanza == false) // 'avanzata' mi permette di uscire dal ciclo while
+                        {
+                            // RICHIAMO E APRO IL FORMQ
+                            formQuestion = new FormQ($"Assegna nuova mail per {(string)riga.Cells["usr"].Value}\n(ruoli disponibili: 0 - 1)"); // Ciò che mi fa fare la richiesta per l'aggiunta del pezzi minimi
+
+                            formQuestion.tBinput.Text = "";
+                            formQuestion.Text = "Cambio e-mail";
+                            formQuestion.tBinput.MaxLength = 70;
+                            if (formQuestion.ShowDialog() == DialogResult.OK)
+                            {
+                                if (formQuestion.tBinput.Text == "")
+                                {
+                                    avanza = false;
+                                    // RICHIEDI FINCHE NON INSERISCE QUALCOSA
+                                }
+                                else
+                                {
+                                    string lettoMail = formQuestion.tBinput.Text;
+
+                                    // Verifico la connessione al database
+                                    Console.WriteLine("Stato connessione: " + connett.State);
+                                    if (connett.State == ConnectionState.Closed)
+                                        connett.Open();
+
+                                    string update = "update dbo.listuser SET email = @M WHERE (id_user = @id);";
+                                    using (SqlCommand cmd = new SqlCommand(update, connett))
+                                    {
+                                        // VALUES(@M, @id)
+                                        cmd.Parameters.AddWithValue("@M", lettoMail); // update mail
+                                        cmd.Parameters.AddWithValue("@id", (int)riga.Cells["id_user"].Value);
+                                        try
+                                        {
+                                            cmd.ExecuteNonQuery();
+
+                                            MessageBox.Show("Modifica della mail effettuata", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                            MessageBox.Show($"Errore durante la modifica:\n{ex.Message}", "Errore cambiamento", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                        }
+                                        avanza = true; // Avanza
+                                        dTuser(); // AGGIORNO dataGrid
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                avanza = false; // richiedi
+                            }
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show("Hai selezionato di no!\nLa mail non verrà modificato", "Annullato", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+            }
+        }
+
+        private void btnChangeRole_Click(object sender, EventArgs e)
+        {
+            using (var connett = auth.dbCall())
+            {
+                DataGridViewRow riga = dGvDataBase.CurrentRow; // LEGGO LA CELLA SELEZIONATA
+
+                int ruoloCambio;
+                int attruolo = (int)riga.Cells["ruolo"].Value;
+
+                if (attruolo >= 2)
+                {
+                    MessageBox.Show($"Non puoi cambiare ruolo a questo utente:\n •  {(string)riga.Cells["usr"].Value}", "Impossibile",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    // RUOLO MASSIMO CAMBIABILE == 1
+                }
+                else
+                {
+                    // IMPOSSIBILE AUTO-MODIFICARSI
+                    if ((string)riga.Cells["usr"].Value == auth.Variabili.USR)
+                        MessageBox.Show($"Non puoi cambiarti il ruolo da solo", "Impossibile", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    else
+                    {
+                        // INIZIO CAMBIAMENTO RUOLO
+                        if (MessageBox.Show($"Vuoi modificare i permessi di:\n • {(string)riga.Cells["usr"].Value}", "", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                        {
+                            // creo variabile che mi risponde solo true o false
+                            bool avanza = false;
+                            while (avanza == false) // 'avanzata' mi permette di uscire dal ciclo while
+                            {
+                                // RICHIAMO E APRO IL FORMQ
+                                formQuestion = new FormQ($"Assegna nuovo ruolo a {(string)riga.Cells["usr"].Value}\n(ruoli disponibili: 0 - 1)"); // Ciò che mi fa fare la richiesta per l'aggiunta del pezzi minimi
+
+                                formQuestion.tBinput.Text = "";
+                                formQuestion.Text = "Upgrade/Downgrade n. Ruolo";
+                                formQuestion.tBinput.MaxLength = 70;
+                                if (formQuestion.ShowDialog() == DialogResult.OK)
+                                {
+                                    if (formQuestion.tBinput.Text == "")
+                                    {
+                                        avanza = false;
+                                        // RICHIEDI FINCHE NON INSERISCE QUALCOSA
+                                    }
+                                    else
+                                    {
+                                        int lettoN = Convert.ToInt32(formQuestion.tBinput.Text);
+                                        if (lettoN >= 2)
+                                        {
+                                            MessageBox.Show("Inserisci un ruolo equivalente a:\n •  0\n •  1", "Ruolo non valido", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                                            avanza = false;
+                                        }
+                                        else
+                                        {
+                                            // Verifico la connessione al database
+                                            Console.WriteLine("Stato connessione: " + connett.State);
+                                            if (connett.State == ConnectionState.Closed)
+                                                connett.Open();
+
+                                            ruoloCambio = Convert.ToInt32(formQuestion.tBinput.Text); // Sostituisci con quello che c'è scritto
+
+                                            string update = "update dbo.listuser SET ruolo = @role WHERE (id_user = @id);";
+                                            using (SqlCommand cmd = new SqlCommand(update, connett))
+                                            {
+                                                // VALUES(@role, @id)
+                                                cmd.Parameters.Add("@role", SqlDbType.Int).Value = ruoloCambio; // Nuovo ruolo
+                                                cmd.Parameters.AddWithValue("@id", (int)riga.Cells["id_user"].Value);
+                                                try
+                                                {
+                                                    cmd.ExecuteNonQuery();
+
+                                                    MessageBox.Show("Modifica ruolo effettuata", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                                                    // PlaceHolder dei txtBox
+                                                    auth.PlaceHolder(tbUser, "ins username");
+                                                    auth.PlaceHolder(tbNominativo, "ins email");
+                                                    auth.PswPlaceHolder(tbPassword, "ins password");
+                                                }
+                                                catch (Exception ex)
+                                                { MessageBox.Show($"Errore durante la modifica:\n{ex.Message}", "Errore cambiamento", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+                                            }
+                                            avanza = true; // Avanza
+                                            dTuser(); // AGGIORNO dataGrid
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    // UTENTE HA PREMUTO SULLA 'x'
+                                    // PRESUMIAMO NON VOGLIA PIù CAMBIARE RUOLO E QUINDI USCIAMO
+                                    avanza = true; // procedi
+                                }
+                            }
+                        }
+                        else
+                        {
+                            MessageBox.Show("Hai selezionato di no!\nIl ruolo non verrà modificato", "Annullato", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        }
+                    }
+                }
+            }
+        }
+        #endregion
     }
 }

@@ -37,6 +37,7 @@ namespace MagazzinoCode.Pages
 
                             // PROPRIETA' DataGrid
                             dGvOrdini.Columns["id"].Visible = false;
+                            dGvOrdini.Columns["CodFornitore"].HeaderText = "Codice Fornitore";
 
                             dGvOrdini.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
                             // .AutoSizeColumnsMode mi permette invece di dire al mio DataGrid di fare in modo di riempire la tabella (DataGrid) senza avere parti grigie vuote
@@ -71,6 +72,9 @@ namespace MagazzinoCode.Pages
                     {
                         if (!auth.InviaEmail()) // CARICA LA FUNZIONE
                             return;
+                        else
+                            MessageBox.Show("La mail è stata inviata correttamente", "Invio Mail", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
                     }
                     catch (Exception eX)
                     {
@@ -95,7 +99,6 @@ namespace MagazzinoCode.Pages
             {
                 ControllaEInviaEmailBtn();
                 // Messaggio di Conferma
-                MessageBox.Show("La Mail è stata inviata correttamente", "Invio Mail", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception Ex) { MessageBox.Show($"Problema con l'invio Mail:\n{Ex}", "Errore", MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }

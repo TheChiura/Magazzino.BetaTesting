@@ -57,12 +57,12 @@ namespace MagazzinoCode.Pages
                             dGvExcel.DataSource = dt; // Passo tutto al DataGrid
 
                             // RENDO NON VISIBILI LE COLONNE CHE DOVRANNO ESSERE INSERITE DAL PROD.
-                            dGvExcel.Columns["N. ONU attributo"].Visible = false; // → N. ONU attribuito
+                            dGvExcel.Columns["N. ONU attribuito"].Visible = false; // → N. ONU attribuito
                             dGvExcel.Columns["Classe ADR"].Visible = false;
                             dGvExcel.Columns["Etichette e marcature ADR da applicare su colli"].Visible = false;
                             dGvExcel.Columns["Note Produttore"].Visible = false;
 
-                            dGvExcel.Columns["id"].HeaderText = "RIF";
+                            //dGvExcel.Columns["id"].HeaderText = "RIF"; ➡️ Cambiata colonna "id" nella Tabella
 
                             dGvExcel.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
                             // .AutoSizeColumnsMode mi permette invece di dire al mio DataGrid di fare in modo di riempire la tabella (DataGrid) senza avere parti grigie vuote
@@ -324,7 +324,7 @@ namespace MagazzinoCode.Pages
         private void bntDati_Click(object sender, EventArgs e)
         {
             // Verifica presenza dati validi.
-            if ((cBcodice.Text == "") || (cBstFisico.Text == "") || (tBpeso.Text == "") || (cBimballaggi.Text == "") || (cBpericolo.Text == ""))
+            if ((cBcodice.Text == "") || (cBstFisico.Text == "") || (tBpeso.Text == "") || (cBimballaggi.Text == ""))
             {
                 MessageBox.Show("❗ATTENZIONE❗\n👉Inserisci tutti i campi", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }

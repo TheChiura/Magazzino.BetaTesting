@@ -153,8 +153,8 @@ namespace MagazzinoCode
                         Console.Write(Convert.ToString($"\t{reader["pwd"]}"));
                         pwd.Add(Convert.ToString(reader["pwd"]));
 
-                        Console.Write($"\t{reader["nominativo"]}");
-                        nominativo.Add(reader["nominativo"].ToString());
+                        Console.Write($"\t{reader["email"]}");
+                        nominativo.Add(reader["email"].ToString());
 
                         Console.Write(Convert.ToString($"\t{reader["ruolo"]}\n"));
                         ruolo.Add(Convert.ToString(reader["ruolo"]));
@@ -219,10 +219,14 @@ namespace MagazzinoCode
         {
             if (tBpercorsi.Text == "")
             {
-                MessageBox.Show("Errore:\nDevi prima sceglierei il File\nSeleziona un percorso file corretto", "File non Selezionato", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Errore:\nDevi prima scegliere il database\nSeleziona un percorso file corretto", "File non Selezionato", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
                 tBusr.Clear();
                 tBpwd.Clear();
+
+                // Rimetto i PlaceHolder
+                auth.PlaceHolder(tBusr, "ins username");
+                auth.PswPlaceHolder(tBpwd, "ins password");
             }
             else
             {
