@@ -186,7 +186,7 @@ namespace MagazzinoCode.Pages
                 // 1 equivale alla colonna excel A, 2 → B, 3 → C ...
                 Dictionary<string, int> columnMap = new Dictionary<string, int>()
                 {
-                    { "id", 1 },                           // A
+                    { "RIF", 1 },                           // A
                     { "Codice E.E.R", 2 },                  // B
                     { "Caratteristiche di pericolo", 3 },   // C
                     { "Stato Fisico", 4 },                  // D
@@ -195,7 +195,7 @@ namespace MagazzinoCode.Pages
                     { "Peso stimato", 7 },                  // G
                     { "Annotazioni FIR", 8 },               // H
                     { "Informazioni Imballaggio", 9 },      // I
-                    { "N. ONU attributo", 10 },             // J
+                    { "N. ONU attribuito", 10 },             // J
                     { "Classe ADR", 11 },                   // K
                     { "Etichette e marcature ADR da applicare su colli", 12 },
                     { "Note Produttore", 13 }               // M
@@ -414,11 +414,11 @@ namespace MagazzinoCode.Pages
                 DataGridViewRow riga = dGvExcel.CurrentRow;
 
                 // Messaggio di Conferma
-                if (MessageBox.Show($"Stai per eliminare il Rif  • {(int)riga.Cells["id"].Value} •\ndal database in modo permanente.\nConfermi?",
+                if (MessageBox.Show($"Stai per eliminare il Rif  • {(int)riga.Cells["RIF"].Value} •\ndal database in modo permanente.\nConfermi?",
                     "Conferma eliminazione richiesta", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     // Faccio la chiamata al mio SQL passandogli l'id che leggo dalla riga selezionata nella DataGrid
-                    string query = $"delete from [dbo].forexcel where id = '{(int)riga.Cells["id"].Value}';";
+                    string query = $"delete from [dbo].forexcel where RIF = '{(int)riga.Cells["RIF"].Value}';";
                     using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
                         try

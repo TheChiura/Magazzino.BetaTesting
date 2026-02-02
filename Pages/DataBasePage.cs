@@ -32,12 +32,15 @@ namespace MagazzinoCode.Pages
             InitializeComponent();
 
             // VALORI DEL WinForm
-            FormBorderStyle = FormBorderStyle.Fixed3D;
+            FormBorderStyle = FormBorderStyle.Sizable;
             //WindowState = FormWindowState.;
             AutoScaleMode = AutoScaleMode.Dpi;
             StartPosition = FormStartPosition.CenterScreen;
-            this.MinimumSize = new Size(1168, 720);
+            this.MaximumSize = new Size(1400, 900);
             this.ClientSize = new Size(1168, 760);
+
+            // BTN di LogOut
+            btnLogout.Visible = false;
 
             // Carico la DataGrid
             dataGridOggetti();
@@ -445,6 +448,7 @@ namespace MagazzinoCode.Pages
                                                                 //SE NON PRESENTE DICO DI INSERIRNE UNO VALIDO
                                                                 {
                                                                     MessageBox.Show("Inserisci un valore", "", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                                                                    avanza = false;
                                                                 }
                                                                 else
                                                                 {
@@ -500,6 +504,7 @@ namespace MagazzinoCode.Pages
                                                             //SE NON PRESENTE DICO DI INSERIRNE UNO VALIDO
                                                             {
                                                                 MessageBox.Show("Inserisci un valore", "", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                                                                avanza = false;                                                            
                                                             }
                                                             else
                                                             {
@@ -866,7 +871,25 @@ namespace MagazzinoCode.Pages
              Nuovi btn di Cambio Ruole e Cambio Mail
              Invio Mail a tutte le persone che hanno ruolo 1
              
-             * VERSIONE 
+             * VERSIONE 1.2.1
+             Fix generali
+                1. Cambio icona btn LogOut & ArriviOggetti
+                2. Reso Invisibile btnLogOut
+                3. fix del ciclo while nel btnPrelievo
+                4. Cambio icone delle Pagine
+             * VERSIONE 1.2.2
+             Fix Login:
+                1. Fix tBpercosi --> adesso salva il percoso ogni volta che entro
+                ( la Funzione Get_Load non era utilizzata )
+                ( per utilizzarla l'ho inserita all'avvio della Pagina Login
+                    SOLUZIONE:
+                    1. Apri LoginPage in modalità Designer 
+                    2. Clicca sul Form (sfondo grigio)
+                    3. Nella finestra Proprietà -→ Vai al fulmine ⚡ (Eventi)
+                    4. Trova Load e scrivi: 'Get_Load'
+                )
+
+             * VERSIONE
             */
         }
     }

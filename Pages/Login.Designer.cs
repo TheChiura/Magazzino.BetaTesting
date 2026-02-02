@@ -30,13 +30,13 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(LoginPage));
             this.panel1 = new System.Windows.Forms.Panel();
+            this.btnChangeDirect = new System.Windows.Forms.Button();
+            this.tBpercorsi = new System.Windows.Forms.TextBox();
+            this.btnLog = new System.Windows.Forms.Button();
             this.tBpwd = new System.Windows.Forms.TextBox();
             this.tBusr = new System.Windows.Forms.TextBox();
             this.lblPass = new System.Windows.Forms.Label();
             this.lblUser = new System.Windows.Forms.Label();
-            this.btnLog = new System.Windows.Forms.Button();
-            this.tBpercorsi = new System.Windows.Forms.TextBox();
-            this.btnChangeDirect = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -55,6 +55,45 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(494, 465);
             this.panel1.TabIndex = 0;
+            // 
+            // btnChangeDirect
+            // 
+            this.btnChangeDirect.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.btnChangeDirect.BackColor = System.Drawing.Color.Silver;
+            this.btnChangeDirect.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnChangeDirect.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnChangeDirect.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F);
+            this.btnChangeDirect.Location = new System.Drawing.Point(333, 414);
+            this.btnChangeDirect.Margin = new System.Windows.Forms.Padding(2);
+            this.btnChangeDirect.Name = "btnChangeDirect";
+            this.btnChangeDirect.Size = new System.Drawing.Size(150, 33);
+            this.btnChangeDirect.TabIndex = 6;
+            this.btnChangeDirect.Text = "Cambio percorso";
+            this.btnChangeDirect.UseVisualStyleBackColor = false;
+            this.btnChangeDirect.Click += new System.EventHandler(this.btnChangeDirect_Click);
+            // 
+            // tBpercorsi
+            // 
+            this.tBpercorsi.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.tBpercorsi.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F);
+            this.tBpercorsi.Location = new System.Drawing.Point(14, 419);
+            this.tBpercorsi.Margin = new System.Windows.Forms.Padding(2);
+            this.tBpercorsi.Name = "tBpercorsi";
+            this.tBpercorsi.Size = new System.Drawing.Size(313, 27);
+            this.tBpercorsi.TabIndex = 5;
+            // 
+            // btnLog
+            // 
+            this.btnLog.BackColor = System.Drawing.Color.Silver;
+            this.btnLog.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold);
+            this.btnLog.Location = new System.Drawing.Point(335, 202);
+            this.btnLog.Margin = new System.Windows.Forms.Padding(5);
+            this.btnLog.Name = "btnLog";
+            this.btnLog.Size = new System.Drawing.Size(90, 35);
+            this.btnLog.TabIndex = 4;
+            this.btnLog.Text = "Sign in";
+            this.btnLog.UseVisualStyleBackColor = false;
+            this.btnLog.Click += new System.EventHandler(this.btnLog_Click);
             // 
             // tBpwd
             // 
@@ -94,45 +133,6 @@
             this.lblUser.TabIndex = 0;
             this.lblUser.Text = "username:";
             // 
-            // btnLog
-            // 
-            this.btnLog.BackColor = System.Drawing.Color.Silver;
-            this.btnLog.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold);
-            this.btnLog.Location = new System.Drawing.Point(335, 202);
-            this.btnLog.Margin = new System.Windows.Forms.Padding(5);
-            this.btnLog.Name = "btnLog";
-            this.btnLog.Size = new System.Drawing.Size(90, 35);
-            this.btnLog.TabIndex = 4;
-            this.btnLog.Text = "Sign in";
-            this.btnLog.UseVisualStyleBackColor = false;
-            this.btnLog.Click += new System.EventHandler(this.btnLog_Click);
-            // 
-            // tBpercorsi
-            // 
-            this.tBpercorsi.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.tBpercorsi.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F);
-            this.tBpercorsi.Location = new System.Drawing.Point(14, 419);
-            this.tBpercorsi.Margin = new System.Windows.Forms.Padding(2);
-            this.tBpercorsi.Name = "tBpercorsi";
-            this.tBpercorsi.Size = new System.Drawing.Size(313, 27);
-            this.tBpercorsi.TabIndex = 5;
-            // 
-            // btnChangeDirect
-            // 
-            this.btnChangeDirect.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.btnChangeDirect.BackColor = System.Drawing.Color.Silver;
-            this.btnChangeDirect.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnChangeDirect.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnChangeDirect.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F);
-            this.btnChangeDirect.Location = new System.Drawing.Point(333, 414);
-            this.btnChangeDirect.Margin = new System.Windows.Forms.Padding(2);
-            this.btnChangeDirect.Name = "btnChangeDirect";
-            this.btnChangeDirect.Size = new System.Drawing.Size(150, 33);
-            this.btnChangeDirect.TabIndex = 6;
-            this.btnChangeDirect.Text = "Cambio percorso";
-            this.btnChangeDirect.UseVisualStyleBackColor = false;
-            this.btnChangeDirect.Click += new System.EventHandler(this.btnChangeDirect_Click);
-            // 
             // LoginPage
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -145,6 +145,7 @@
             this.Name = "LoginPage";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Login";
+            this.Load += new System.EventHandler(this.Get_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.ResumeLayout(false);

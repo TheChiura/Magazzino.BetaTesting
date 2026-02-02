@@ -130,7 +130,8 @@ namespace MagazzinoCode.Pages
         private void btnAddNew_Click(object sender, EventArgs e)
         {
             // Verifica presenza dati validi --> se uno di questi (OR == ||)
-            if ((tbUser.Text == "") || (tbPassword.Text == "") || (tbNominativo.Text == ""))
+            if ((tbUser.Text == "") || (tbPassword.Text == "") || (tbNominativo.Text == "") ||
+                (tbUser.Text == "ins username") || (tbPassword.Text == "ins password") || (tbNominativo.Text == "ins email"))
             {
                 MessageBox.Show("❗ATTENZIONE❗\n👉Inserisci oggetti validi.", "", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
             }
@@ -1123,7 +1124,7 @@ namespace MagazzinoCode.Pages
                         while (avanza == false) // 'avanzata' mi permette di uscire dal ciclo while
                         {
                             // RICHIAMO E APRO IL FORMQ
-                            formQuestion = new FormQ($"Assegna nuova mail per {(string)riga.Cells["usr"].Value}\n(ruoli disponibili: 0 - 1)"); // Ciò che mi fa fare la richiesta per l'aggiunta del pezzi minimi
+                            formQuestion = new FormQ($"Assegna nuova mail per {(string)riga.Cells["usr"].Value}"); // Ciò che mi fa fare la richiesta per l'aggiunta del pezzi minimi
 
                             formQuestion.tBinput.Text = "";
                             formQuestion.Text = "Cambio e-mail";
@@ -1167,7 +1168,8 @@ namespace MagazzinoCode.Pages
                             }
                             else
                             {
-                                avanza = false; // richiedi
+                                avanza = true; // annulla
+                                // L'UTENTE HA PREMUTO 'x' --> SUPPONIAMO VOGLIA USCIRE SENZA EFFETTUARE NESSUNA MODIFICA
                             }
                         }
                     }

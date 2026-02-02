@@ -123,11 +123,14 @@
             // 
             // btnLogout
             // 
-            this.btnLogout.BackColor = System.Drawing.SystemColors.ScrollBar;
+            this.btnLogout.BackColor = System.Drawing.Color.Transparent;
             this.btnLogout.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnLogout.BackgroundImage")));
-            this.btnLogout.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnLogout.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnLogout.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLogout.Location = new System.Drawing.Point(1390, 505);
+            this.btnLogout.FlatAppearance.BorderSize = 0;
+            this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLogout.Location = new System.Drawing.Point(1420, 510);
+            this.btnLogout.Margin = new System.Windows.Forms.Padding(0);
             this.btnLogout.Name = "btnLogout";
             this.btnLogout.Size = new System.Drawing.Size(110, 95);
             this.btnLogout.TabIndex = 5;
@@ -266,7 +269,7 @@
             // 
             this.btnConArrivo.BackColor = System.Drawing.Color.LightGray;
             this.btnConArrivo.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnConArrivo.BackgroundImage")));
-            this.btnConArrivo.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnConArrivo.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnConArrivo.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnConArrivo.Location = new System.Drawing.Point(1095, 767);
             this.btnConArrivo.Margin = new System.Windows.Forms.Padding(4);
@@ -296,7 +299,7 @@
             this.lblVersione.Name = "lblVersione";
             this.lblVersione.Size = new System.Drawing.Size(185, 30);
             this.lblVersione.TabIndex = 11;
-            this.lblVersione.Text = "Versione 1.2.0";
+            this.lblVersione.Text = "Versione 1.2.2";
             // 
             // DataBasePage
             // 
