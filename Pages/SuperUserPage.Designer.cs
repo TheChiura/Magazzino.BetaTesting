@@ -81,6 +81,7 @@
             this.dGvDataBase.Location = new System.Drawing.Point(30, 465);
             this.dGvDataBase.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             this.dGvDataBase.Name = "dGvDataBase";
+            this.dGvDataBase.ReadOnly = true;
             this.dGvDataBase.RowHeadersWidth = 51;
             this.dGvDataBase.RowTemplate.Height = 24;
             this.dGvDataBase.Size = new System.Drawing.Size(730, 360);
@@ -243,6 +244,8 @@
             this.dGvProdotti.RowTemplate.Height = 24;
             this.dGvProdotti.Size = new System.Drawing.Size(960, 320);
             this.dGvProdotti.TabIndex = 51;
+            this.dGvProdotti.CellBeginEdit += new System.Windows.Forms.DataGridViewCellCancelEventHandler(this.dGvProdotti_CellBeginEdit);
+            this.dGvProdotti.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.dGvProdotti_CellEndEdit);
             // 
             // tbOggetto
             // 

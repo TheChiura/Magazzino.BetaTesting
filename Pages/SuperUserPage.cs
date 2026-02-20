@@ -14,6 +14,9 @@ namespace MagazzinoCode.Pages
         private DataTable dtMagazzino = new DataTable();
         FormQ formQuestion; // Variabile 'formQuestion' per RICHIAMARE Ed APRIRE IL FORMQ
 
+        // VARIABILE VALORE CELLA LETTO PRIMA DI MODIFICA
+        private static string valoreLetto { get; set; }
+
         // VERIFICA ISTANZA PAGINE PRESENTE
         private static Pages.excelTab ExcelTopen = null;
         #endregion
@@ -84,6 +87,9 @@ namespace MagazzinoCode.Pages
             dGvProdotti.Columns["UltimoGAD"].HeaderText = "Ultimo G.A.D";
             // .Columns mi permette di prendere una colonna della mia chiamata al DataBase e decidere se vederla o no
 
+            dGvProdotti.Columns["Quantità"].ReadOnly = true;
+            dGvProdotti.Columns["Ordinato"].ReadOnly = true;
+            dGvProdotti.Columns["Scadenza"].ReadOnly = true;
             // dGvProdotti.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             // .AutoSizeColumnsMode mi permette invece di dire al mio DataGrid di fare in modo di riempire la tabella (DataGrid) senza avere parti grigie vuote
 
@@ -687,6 +693,8 @@ namespace MagazzinoCode.Pages
 
                         // AGGIORNO tableGrid
                         OggettiM();
+                        auth.DtRiordino();
+
                         ComboBox();
                     }
                 }
@@ -1278,6 +1286,84 @@ namespace MagazzinoCode.Pages
                             MessageBox.Show("Hai selezionato di no!\nIl ruolo non verrà modificato", "Annullato", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         }
                     }
+                }
+            }
+        }
+        #endregion
+
+        #region :Modifiche
+
+        // LEGGO CELLA
+        private void dGvProdotti_CellBeginEdit(object sender, DataGridViewCellCancelEventArgs e)
+        {
+            // QUI LEGGO IL VECCHIO VALORE PRENSENTE NELLA CELLA
+
+            DataGridViewCell cells = dGvProdotti.CurrentCell;
+
+            string OLDs = cells.Value.ToString();
+
+            valoreLetto = OLDs; // SALVO IN UNA VARIABILE COSì CHE POSSA SAPERE IL VALORE CHE AVEVO
+        }
+
+        // Event x MODIFICARE VALORE DATABASE NUOVA CELLA
+        private void dGvProdotti_CellEndEdit(object sender, DataGridViewCellEventArgs e)
+        {
+            // LEGGO NUOVA CELLA
+            DataGridViewCell cells = dGvProdotti.CurrentCell;
+
+            string NewsV = cells.Value.ToString(); // CIò CHE HO CAMBIATO
+            
+            // LA RIGA CHE è STATA MODIFICATA
+            DataGridViewRow row = dGvProdotti.Rows[e.RowIndex];
+
+            if (valoreLetto == NewsV)
+                return; // SE NON EFFETTUO CAMBIAMENTI (ciò che c'è scritto rimane invariato) NON FACCIO NULLA
+            else
+            {
+                // SE INVECE è CAMBIATO QUALCOSA,
+                
+                // CHIEDO SE è SE SI VUOLE VERAMENTE MODIFICARE
+                if (MessageBox.Show($"Hai Cambiato la Cella:\n  • da {valoreLetto}\n → a {NewsV}\n\nConfermi la Modifica?",
+                            "Conferma richiesta", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+                // RICHIEDO LA CONFERMA, SE LA RISPOSTA DEL DIALOGO E' 'Sì' ALLORA:
+                {
+                    try
+                    {
+                        // PROVO A MODFICARE
+
+                        if (e.RowIndex < 0) // EVITARE ERRORI
+                                            // SE MODIFICO GLI HEADER (-1) == IMPOSSIBILE
+                            return;
+
+                        // VALORI
+                        int id = Convert.ToInt32(row.Cells["id"].Value); // VALORE DEL TITOLO LETTO NELLA TABELLA
+                        string Colonna = dGvProdotti.Columns[e.ColumnIndex].Name; // PRENDO L'HEADER DELLA COLONNA
+                        object nuovoValore = row.Cells[e.ColumnIndex].Value;
+
+                        using (var connect = auth.dbCall()) // Mi connetto al Db
+                        {
+                            if (connect.State == ConnectionState.Closed)
+                                connect.Open();
+
+                            // CHIAMATA query AL DB
+                            //modifica [dbo].[magazzino] e imposta il la colonna X con il valore cambiato DOVE l'id corrisponde a quello letto
+                            string query = $"UPDATE dbo.magazzino SET [{Colonna}] = @val where id = @id";
+                            using (SqlCommand cmd = new SqlCommand(query, connect))
+                            {
+                                cmd.Parameters.AddWithValue("@val", nuovoValore ?? DBNull.Value);
+                                cmd.Parameters.AddWithValue("@id", id);
+
+                                // ESEGUO
+                                cmd.ExecuteNonQuery();
+                            }
+                        }
+                    }
+                    catch (Exception ex) { MessageBox.Show($"Errore:\n{ex}"); }
+                }
+                else
+                {
+                    // AGGIORNO LA DATAGRID PER RIPORTARE COM'ERA PRIMA
+                    OggettiM();
                 }
             }
         }

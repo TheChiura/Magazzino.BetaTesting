@@ -852,7 +852,7 @@ namespace MagazzinoCode.Pages
                 auth.Variabili.RiOpen.BringToFront();
         }
 
-        private void DataBasePage_Load(object sender, EventArgs e)
+        private void DataBaseVersion(object sender, EventArgs e)
         {
             /*
              * VERSIONE 1.0.0
@@ -871,24 +871,36 @@ namespace MagazzinoCode.Pages
              Nuovi btn di Cambio Ruole e Cambio Mail
              Invio Mail a tutte le persone che hanno ruolo 1
              
-             * VERSIONE 1.2.1
-             Fix generali
-                1. Cambio icona btn LogOut & ArriviOggetti
-                2. Reso Invisibile btnLogOut
-                3. fix del ciclo while nel btnPrelievo
-                4. Cambio icone delle Pagine
-             * VERSIONE 1.2.2
-             Fix Login:
-                1. Fix tBpercosi --> adesso salva il percoso ogni volta che entro
-                ( la Funzione Get_Load non era utilizzata )
-                ( per utilizzarla l'ho inserita all'avvio della Pagina Login
-                    SOLUZIONE:
-                    1. Apri LoginPage in modalità Designer 
-                    2. Clicca sul Form (sfondo grigio)
-                    3. Nella finestra Proprietà -→ Vai al fulmine ⚡ (Eventi)
-                    4. Trova Load e scrivi: 'Get_Load'
-                )
+                 * VERSIONE 1.2.1
+                 Fix generali
+                    1. Cambio icona btn LogOut & ArriviOggetti
+                    2. Reso Invisibile btnLogOut
+                    3. fix del ciclo while nel btnPrelievo
+                    4. Cambio icone delle Pagine
+                 * VERSIONE 1.2.2
+                 Fix Login:
+                    1. Fix tBpercosi --> adesso salva il percoso ogni volta che entro
+                    ( la Funzione Get_Load non era utilizzata )
+                    ( per utilizzarla l'ho inserita all'avvio della Pagina Login
+                        SOLUZIONE:
+                        1. Apri LoginPage in modalità Designer 
+                        2. Clicca sul Form (sfondo grigio)
+                        3. Nella finestra Proprietà -→ Vai al fulmine ⚡ (Eventi)
+                        4. Trova Load e scrivi: 'Get_Load'
+                    )
 
+             * VERSIONE 1.3.0
+             NUOVA FUNZIONE:
+                Modifica da DataGrid se necessaria
+                            ⇓⇓⇓⇓⇓⇓⇓⇓⇓⇓⇓⇓            
+                Proprietà CellBeginEdit → Leggo cosa c'era nella cella
+                Proprietà CellEndEdit → Quando esco dalla cella chiedo se si vuole confermareù
+                                        ciò che è stato cambiato, quindi salvarlo nel file .mdf
+                                        NON POSSO MODIFICARE: (ReadOnly)
+                                            • Quantità
+                                            • Ordine
+                                            • Scadenza
+                                        
              * VERSIONE
             */
         }

@@ -324,7 +324,6 @@
             this.Name = "DataBasePage";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Database";
-            this.Load += new System.EventHandler(this.DataBasePage_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dGvMagazzino)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dGvCron)).EndInit();
             this.gbSearch.ResumeLayout(false);
