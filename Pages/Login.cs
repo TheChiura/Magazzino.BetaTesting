@@ -34,6 +34,12 @@ namespace MagazzinoCode
             // richiamo le funzioni per inserire placeHolder nei TextBox
             auth.PlaceHolder(tBusr, "ins username");
             auth.PswPlaceHolder(tBpwd, "ins password");
+
+            this.MaximizeBox = false; // TOLGO POSSOBILITà DI METTERE A SCHERMO INTERO L'APP
+
+            // Tolgo Btn Vecchio
+            btnLog.Enabled = false;
+            btnLog.Visible = false;
         }
 
         // CONNESSIONE TRAMITE FILE .mdf
@@ -302,6 +308,96 @@ namespace MagazzinoCode
                 }
             }
             
+        }
+
+        private void btnTransparentCustom1_Click(object sender, EventArgs e)
+        {
+            if (tBpercorsi.Text == "")
+            {
+                MessageBox.Show("Errore:\nDevi prima scegliere il database\nSeleziona un percorso file corretto", "File non Selezionato", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                tBusr.Clear();
+                tBpwd.Clear();
+
+                // Rimetto i PlaceHolder
+                auth.PlaceHolder(tBusr, "ins username");
+                auth.PswPlaceHolder(tBpwd, "ins password");
+            }
+            else
+            {
+                #region :InvioMail
+                // INVIO DELLA MAIL PRIMA DI VERIFICARE LOGIN CORRETTO
+                quandoLast();
+                if (DateTime.Now.Date != letto.Date)
+                {
+                    if (DateTime.Today.DayOfWeek == DayOfWeek.Friday && DateTime.Now.Hour >= 9 && DateTime.Now.Hour <= 17)
+                    {
+                        auth.ControllaEInviaEmail();
+
+                        // ADESSO AGGIORNO LA DATA NELLA TABELLA:
+                        // chiamo il database
+                        using (var ConVar = auth.dbCall())
+                        {
+                            if (ConVar.State == ConnectionState.Closed)
+                                ConVar.Open();
+
+                            // UPGREDO LA DATA COSì CHE NON REINVIO DI NUOVO LE MAIL
+                            string qinfo = "UPDATE [ultimoreg] SET [ultimoregistrata] = @now WHERE (info = 'venerdi');";
+                            using (SqlCommand cmd = new SqlCommand(qinfo, ConVar))
+                            {
+                                cmd.Parameters.Add("@now", SqlDbType.DateTime).Value = DateTime.Now;
+                                try
+                                {
+                                    cmd.ExecuteNonQuery();
+                                    Console.WriteLine("Update data");
+                                }
+                                catch (Exception eX) { Console.WriteLine($"Errore update: {eX.Message}"); }
+                            }
+                        }
+
+                    }
+                    else
+                        Console.WriteLine("Non è ancora Venerdì");
+                }
+                else
+                    Console.WriteLine("Mail già inviata oggi");
+                #endregion
+
+                // VERIFICA MAIL FATTA? → PROCEDI CON LOGIN
+                LoginAccesso();
+
+                // Se Non viene inserito nulla nel codice allora mostra un messaggio:
+                if ((tBusr.Text == "") || (tBpwd.Text == ""))
+                {
+                    MessageBox.Show("ATTENZIONE! \nInserisci credenziali valide.", "", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                }
+                else
+                {
+                    if ((usr.Contains(tBusr.Text)) && (pwd.Contains(tBpwd.Text)))
+                    {
+                        Console.WriteLine("ACCESSO ACCONSENTITO");
+
+                        // Avvio il 'void' di login per salvare i miei dati
+                        LoggedUser();
+
+                        // Apro Il Programma
+                        Pages.DataBasePage DBPage = new Pages.DataBasePage();
+                        // SE VIENE CHIUSA QUESTA NUOVA WinForm FERMO ANCHE IL PROGRAMMA
+                        DBPage.FormClosed += (s, args) => this.Close();
+
+                        DBPage.Show();
+                        this.Hide();
+                        //Nascondo il FormLoginView
+                    }
+                    else
+                    {
+                        MessageBox.Show("Credenziali errate\nControllare username o password.", "Errore", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                        tBusr.Clear();
+                        tBpwd.Clear();
+                    }
+                }
+            }
         }
     }
 }

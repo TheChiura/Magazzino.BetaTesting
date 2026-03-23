@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace MagazzinoCode.Pages
@@ -15,6 +16,10 @@ namespace MagazzinoCode.Pages
 
             // PlaceHolder dei txtBox
             auth.PlaceHolder(tBsearch, "ins nome Prodotto");
+            
+            // TOLGO IL VECCHIO BOTTONE
+            btnMail.Enabled = false;
+            btnMail.Visible = false;
         }
         // DATAGRID VIEW
         #region :DataGrid
@@ -103,5 +108,14 @@ namespace MagazzinoCode.Pages
             catch (Exception Ex) { MessageBox.Show($"Problema con l'invio Mail:\n{Ex}", "Errore", MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
 
+        private void btnTransparentCustom1_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                ControllaEInviaEmailBtn();
+                // Messaggio di Conferma
+            }
+            catch (Exception Ex) { MessageBox.Show($"Problema con l'invio Mail:\n{Ex}", "Errore", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+        }
     }
 }

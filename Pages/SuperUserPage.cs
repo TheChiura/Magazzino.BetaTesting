@@ -48,6 +48,40 @@ namespace MagazzinoCode.Pages
             lblShowUSR.Text = $"log effettuato da user  ▶️  {auth.Variabili.USR}";
 
             ComboBox(); // Carico ComboBox Unità di Misura
+
+            #region :btnDeactivate
+
+            //NuovoOggetto
+            btnAddObject.Enabled = false;
+            btnAddObject.Visible = false;
+            //CancellaOggetto
+            btnDeleteObject.Enabled = false;
+            btnDeleteObject.Visible = false;
+            //AggiungiQuantità
+            btnAddQ.Enabled = false;
+            btnAddQ.Visible = false;
+            //Excel
+            btnExcel.Enabled = false;
+            btnExcel.Visible = false;
+            //NuovoUtente
+            btnAddNew.Enabled = false;
+            btnAddNew.Visible = false;
+            //CancellaUtente
+            btnDelete.Enabled = false;
+            btnDelete.Visible = false;
+            //CambiaE-mail
+            btnChangeMail.Enabled = false;
+            btnChangeMail.Visible = false;
+            //CambiaRuolo
+            btnChangeRole.Enabled = false;
+            btnChangeRole.Visible = false;
+            //ButtonRiordino
+            button2.Enabled = false;
+            button2.Visible = false;
+            //TornaMagazzino
+            BacKtoMagG.Enabled = false;
+            BacKtoMagG.Visible = false;
+            #endregion
         }
 
         private void ControlloDb()
@@ -55,20 +89,38 @@ namespace MagazzinoCode.Pages
             if (auth.Variabili.DtOrdini.Rows.Count > 0)
             {   // SE APPUNTO HO QUALCOSA ALLORA:
                 button2.BackColor = Color.White;
+                buttonC2.ColoreSfondo = Color.White;
+
                 button2.Font = new Font("Microsoft Sans Serif", 10);
+                buttonC2.Font = new Font("Segoe UI", 11, FontStyle.Bold);
+
                 button2.Text = "Sono presenti oggetti da ordinare"; // Scrivimelo
+                buttonC2.Testo = "Sono presenti oggetti da ordinare";
+
                 button2.ForeColor = Color.Red; // in rosso
+                buttonC2.ColoreTesto = Color.Red;
+
                 // e permettimi di utilizzare il button
                 button2.Enabled = true;
+                buttonC2.Enabled = true;
             }
             else
             {
                 // Niente? allora non rendo utilizzabile il btn
                 button2.BackColor = Color.White;
+                buttonC2.ColoreSfondo = Color.White;
+
                 button2.Font = new Font("Microsoft Sans Serif", 10);
+                buttonC2.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+
                 button2.Text = "Non sono presenti oggetti da ordinare";
+                buttonC2.Testo = "Non sono presenti oggetti da ordinare";
+
                 button2.ForeColor = Color.Black;
+                buttonC2.ColoreTesto = Color.Black;
+
                 button2.Enabled = false;
+                buttonC2.Enabled = false;
             }
         }
         #region :DataGrids
@@ -134,6 +186,10 @@ namespace MagazzinoCode.Pages
 
         // ADD NEW USER
         private void btnAddNew_Click(object sender, EventArgs e)
+        {
+            // NEW BUTTON ⇓⇓⇓
+        }
+        private void btnCnewUser_Click(object sender, EventArgs e)
         {
             // Verifica presenza dati validi --> se uno di questi (OR == ||)
             if ((tbUser.Text == "") || (tbPassword.Text == "") || (tbNominativo.Text == "") ||
@@ -205,6 +261,10 @@ namespace MagazzinoCode.Pages
         public static int ruololetto { get; set; } // RUOLO NO STRING MA INT32
         private void btnDelete_Click(object sender, EventArgs e)
         {
+            // NEW BUTTON ⇓⇓⇓
+        }
+        private void btnCdeleteUser_Click(object sender, EventArgs e)
+        {
             using (var conn = auth.dbCall())
             {
                 // Verifico la connessione al database
@@ -217,7 +277,7 @@ namespace MagazzinoCode.Pages
                 if (ruololetto == 2)
                 {
                     // NON PUOI CANCELLARE GLI UTENTI CON QUESTO RUOLO
-                    MessageBox.Show("Non puoi cancellare questo Utente", "Richiesta non eseguita", 
+                    MessageBox.Show("Non puoi cancellare questo Utente", "Richiesta non eseguita",
                         MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
                 }
                 else
@@ -227,7 +287,7 @@ namespace MagazzinoCode.Pages
 
                     {
                         // NON PUOI AUTO-CANCELLARTI
-                        MessageBox.Show("Non puoi cancellarti da solo!\nQuesto comporterebbe log out", "Richiesta non eseguita", 
+                        MessageBox.Show("Non puoi cancellarti da solo!\nQuesto comporterebbe log out", "Richiesta non eseguita",
                             MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
                     }
                     else
@@ -288,7 +348,10 @@ namespace MagazzinoCode.Pages
              * OLDS
             // Bottone Per Reindirizzamento verso magazzino Vetreria
             Console.WriteLine("Tornando verso Magazzino Vetreria");*/
+        }
 
+        private void buttonC2_Click(object sender, EventArgs e)
+        {
             if (auth.Variabili.RiOpen == null || auth.Variabili.RiOpen.IsDisposed)
             {
                 // Per Aprire schermata 'RiOrdino.cs'
@@ -310,6 +373,13 @@ namespace MagazzinoCode.Pages
             //Open.Show();
             this.Close(); // Chiudo questa schermata
                           // NO .Hide() PERCHé NON CHIUDE MA NASCONDE ➡️ Errore con: private static Pages.SuperUserPage SuserPageOpen = null;
+        }
+        private void btnTransparentCustom1_Click(object sender, EventArgs e)
+        {
+            Pages.DataBasePage Open = new Pages.DataBasePage();
+
+            //Open.Show();
+            this.Close();
         }
 
         #region :Searching
@@ -554,6 +624,10 @@ namespace MagazzinoCode.Pages
         // NUOVO PROGETTO
         private void btnAddObject_Click(object sender, EventArgs e)
         {
+            // BUTTON MODIFICATO ⇓⇓⇓
+        }
+        private void btnCnewObject_Click(object sender, EventArgs e)
+        {
             if ((tbOggetto.Text == "") || (tbPosizione.Text == "") || (tbCodice.Text == "") || (tbQuantità.Text == "") || (cBunitàMisura.Text == ""))
             {
                 MessageBox.Show("❗ATTENZIONE❗\nDevi riempire i sequenti campi:" +
@@ -719,6 +793,10 @@ namespace MagazzinoCode.Pages
         // DELETE DEGLI OGGETTI
         private void btnDeleteObject_Click(object sender, EventArgs e)
         {
+            // BUTTON AGGIORNATO ⇓⇓⇓
+        }
+        private void btnCdeleteObj_Click(object sender, EventArgs e)
+        {
             if (auth.Variabili.Role == "1" || auth.Variabili.Role == "2")
             {
                 using (var conn = auth.dbCall())
@@ -808,6 +886,10 @@ namespace MagazzinoCode.Pages
 
         // OGGETTI ORDINATI
         private void btnAddQ_Click(object sender, EventArgs e)
+        {
+            // NEW BUTTON ⇓⇓⇓
+        }
+        private void btnCaddQuantity_Click(object sender, EventArgs e)
         {
             try
             {
@@ -1106,11 +1188,27 @@ namespace MagazzinoCode.Pages
             else
                 ExcelTopen.BringToFront();
         }
+        private void btnCexcel_Click(object sender, EventArgs e)
+        {
+            if (ExcelTopen == null || ExcelTopen.IsDisposed)
+            {
+                // Per Aprire schermata 'RiOrdino.cs'
+                ExcelTopen = new Pages.excelTab();
+
+                ExcelTopen.Show(); // Aprirlo
+            }
+            else
+                ExcelTopen.BringToFront();
+        }
 
         #region :AddOn
-        
+
         // AGGIUNTE DELLA VERSIONE 1.2.0
         private void btnChangeMail_Click(object sender, EventArgs e)
+        {
+            // NEW BUTTON ⇓⇓⇓
+        }
+        private void btnCmail_Click(object sender, EventArgs e)
         {
             using (var connett = auth.dbCall())
             {
@@ -1121,7 +1219,7 @@ namespace MagazzinoCode.Pages
                 {
                     MessageBox.Show($"Non puoi cambiare questo campo,\nper l' utente: {(string)riga.Cells["usr"].Value}", "Impossibile", MessageBoxButtons.OK);
                     // QUESTI RUOLI NON HANNO MAIL
-        }
+                }
                 else
                 {
                     // INIZIO CAMBIAMENTO RUOLO
@@ -1190,6 +1288,10 @@ namespace MagazzinoCode.Pages
         }
 
         private void btnChangeRole_Click(object sender, EventArgs e)
+        {
+            // NEW BUTTON ⇓⇓⇓
+        }
+        private void btnCrole_Click(object sender, EventArgs e)
         {
             using (var connett = auth.dbCall())
             {
@@ -1291,7 +1393,7 @@ namespace MagazzinoCode.Pages
         }
         #endregion
 
-        #region :Modifiche
+        #region :ModificheCelle
 
         // LEGGO CELLA
         private void dGvProdotti_CellBeginEdit(object sender, DataGridViewCellCancelEventArgs e)
@@ -1368,5 +1470,6 @@ namespace MagazzinoCode.Pages
             }
         }
         #endregion
+
     }
 }

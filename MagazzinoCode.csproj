@@ -196,6 +196,13 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="auth.cs" />
+    <Compile Include="BtnTransparentCustom.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ButtonCustom.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Input.cs" />
     <Compile Include="Pages\DataBasePage.cs">
       <SubType>Form</SubType>
     </Compile>

@@ -22,6 +22,17 @@ namespace MagazzinoCode.Pages
             ComboBoxStFisico();
             ComboBoxImballaggio();
             ComboBoxPerkcolo();
+
+            #region :OldBtn
+            bntDati.Enabled = false;
+            bntDati.Visible = false;
+
+            btnCanc.Enabled = false;
+            btnCanc.Visible = false;
+
+            btnExport.Enabled = false;
+            btnExport.Visible = false;
+            #endregion
         }
 
         // FUNZIONE PER RIPULIRE TABELLA excel UNA VOLTA ENTRATI NELLA SCHERMATA
@@ -271,8 +282,13 @@ namespace MagazzinoCode.Pages
         // POSIZIONE FILE, PRENDO INFO E SALVO
         private void button1_Click(object sender, EventArgs e)
         {
+            // NEW BUTTON ⇓⇓⇓
+        }
+
+        private void btnCexport_Click(object sender, EventArgs e)
+        {
             // MESSAGGIO RICHIESTA, PER CONFERMA ESPORTAZIONE
-            if (MessageBox.Show("ATTENZIONE❗\nDopo l'esportazione del Documento Excel\nLe colonne verranno ripulite e i dati cancellati.\nProcedere?", 
+            if (MessageBox.Show("ATTENZIONE❗\nDopo l'esportazione del Documento Excel\nLe colonne verranno ripulite e i dati cancellati.\nProcedere?",
                 "Esportazione file Excel",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
             {
@@ -322,6 +338,10 @@ namespace MagazzinoCode.Pages
         #region :btnDati
         // BTN PER SCRIVERE I DATI
         private void bntDati_Click(object sender, EventArgs e)
+        {
+            // NEW BUTTON UPDATE ⇓⇓⇓
+        }
+        private void btnCDatiIn_Click(object sender, EventArgs e)
         {
             // Verifica presenza dati validi.
             if ((cBcodice.Text == "") || (cBstFisico.Text == "") || (tBpeso.Text == "") || (cBimballaggi.Text == ""))
@@ -404,6 +424,10 @@ namespace MagazzinoCode.Pages
         // PREVISTO btn DI CANCELLAZIONE RIGA SE FACCIO QUALCHE ERRORE
         private void btnCanc_Click(object sender, EventArgs e)
         {
+            // NEW BUTTON UPDATE ⇓⇓⇓
+        }
+        private void btnCcanDati_Click(object sender, EventArgs e)
+        {
             using (var conn = auth.dbCall())
             {
                 // Verifico la connessione al database
@@ -459,6 +483,8 @@ namespace MagazzinoCode.Pages
                 ComboBoxPerkcolo();
             }
         }
+
         #endregion
+
     }
 }

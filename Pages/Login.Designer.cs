@@ -37,12 +37,15 @@
             this.tBusr = new System.Windows.Forms.TextBox();
             this.lblPass = new System.Windows.Forms.Label();
             this.lblUser = new System.Windows.Forms.Label();
+            this.btnTransparentCustom1 = new Software_DieAttach.BtnTransparentCustom();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
             // 
             this.panel1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel1.BackgroundImage")));
+            this.panel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.panel1.Controls.Add(this.btnTransparentCustom1);
             this.panel1.Controls.Add(this.btnChangeDirect);
             this.panel1.Controls.Add(this.tBpercorsi);
             this.panel1.Controls.Add(this.btnLog);
@@ -59,7 +62,7 @@
             // btnChangeDirect
             // 
             this.btnChangeDirect.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.btnChangeDirect.BackColor = System.Drawing.Color.Silver;
+            this.btnChangeDirect.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(180)))), ((int)(((byte)(250)))));
             this.btnChangeDirect.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnChangeDirect.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnChangeDirect.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F);
@@ -79,7 +82,7 @@
             this.tBpercorsi.Location = new System.Drawing.Point(14, 419);
             this.tBpercorsi.Margin = new System.Windows.Forms.Padding(2);
             this.tBpercorsi.Name = "tBpercorsi";
-            this.tBpercorsi.Size = new System.Drawing.Size(313, 27);
+            this.tBpercorsi.Size = new System.Drawing.Size(313, 23);
             this.tBpercorsi.TabIndex = 5;
             // 
             // btnLog
@@ -99,25 +102,25 @@
             // 
             this.tBpwd.Location = new System.Drawing.Point(170, 240);
             this.tBpwd.Name = "tBpwd";
-            this.tBpwd.Size = new System.Drawing.Size(121, 22);
+            this.tBpwd.Size = new System.Drawing.Size(121, 20);
             this.tBpwd.TabIndex = 3;
             // 
             // tBusr
             // 
             this.tBusr.Location = new System.Drawing.Point(170, 180);
             this.tBusr.Name = "tBusr";
-            this.tBusr.Size = new System.Drawing.Size(121, 22);
+            this.tBusr.Size = new System.Drawing.Size(121, 20);
             this.tBusr.TabIndex = 2;
             // 
             // lblPass
             // 
             this.lblPass.AutoSize = true;
             this.lblPass.BackColor = System.Drawing.Color.Transparent;
-            this.lblPass.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F);
+            this.lblPass.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPass.ForeColor = System.Drawing.Color.GhostWhite;
             this.lblPass.Location = new System.Drawing.Point(60, 240);
             this.lblPass.Name = "lblPass";
-            this.lblPass.Size = new System.Drawing.Size(86, 20);
+            this.lblPass.Size = new System.Drawing.Size(90, 20);
             this.lblPass.TabIndex = 1;
             this.lblPass.Text = "password:";
             // 
@@ -125,13 +128,30 @@
             // 
             this.lblUser.AutoSize = true;
             this.lblUser.BackColor = System.Drawing.Color.Transparent;
-            this.lblUser.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F);
+            this.lblUser.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblUser.ForeColor = System.Drawing.Color.GhostWhite;
             this.lblUser.Location = new System.Drawing.Point(60, 180);
             this.lblUser.Name = "lblUser";
-            this.lblUser.Size = new System.Drawing.Size(88, 20);
+            this.lblUser.Size = new System.Drawing.Size(93, 20);
             this.lblUser.TabIndex = 0;
             this.lblUser.Text = "username:";
+            // 
+            // btnTransparentCustom1
+            // 
+            this.btnTransparentCustom1.BackColor = System.Drawing.Color.Transparent;
+            this.btnTransparentCustom1.ColoreSfondo = System.Drawing.Color.FromArgb(((int)(((byte)(104)))), ((int)(((byte)(180)))), ((int)(((byte)(250)))));
+            this.btnTransparentCustom1.ColoreTesto = System.Drawing.Color.White;
+            this.btnTransparentCustom1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnTransparentCustom1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.btnTransparentCustom1.Immagine = null;
+            this.btnTransparentCustom1.Location = new System.Drawing.Point(330, 191);
+            this.btnTransparentCustom1.Name = "btnTransparentCustom1";
+            this.btnTransparentCustom1.Size = new System.Drawing.Size(130, 69);
+            this.btnTransparentCustom1.TabIndex = 7;
+            this.btnTransparentCustom1.Testo = "Sign in";
+            this.btnTransparentCustom1.TestoMultiRiga = false;
+            this.btnTransparentCustom1.Text = "btnTransparentCustom1";
+            this.btnTransparentCustom1.Click += new System.EventHandler(this.btnTransparentCustom1_Click);
             // 
             // LoginPage
             // 
@@ -162,6 +182,7 @@
         private System.Windows.Forms.Button btnLog;
         private System.Windows.Forms.TextBox tBpercorsi;
         private System.Windows.Forms.Button btnChangeDirect;
+        private Software_DieAttach.BtnTransparentCustom btnTransparentCustom1;
     }
 }
 
